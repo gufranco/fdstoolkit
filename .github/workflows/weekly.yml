@@ -42,7 +42,7 @@ jobs:
       - name: Install the package and the newest tools
         run: |
           uv pip install --system --upgrade \
-            '.[hardware,ui]' ruff pyright pytest pytest-cov hypothesis httpx2 faker
+            --editable '.[hardware,ui]' ruff pyright pytest pytest-cov hypothesis httpx2 faker
 
       - name: Formatting, as the newest formatter sees it
         run: ruff format --check .
