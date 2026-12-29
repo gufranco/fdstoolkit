@@ -106,6 +106,29 @@ def test_a_range_is_refused_when_any_commit_in_it_breaks_the_convention(tmp_path
     assert "feat: add a thing" not in result.stderr
 
 
+def test_a_dependabot_subject_in_a_range_may_break_the_convention(tmp_path: Path) -> None:
+    # Arrange
+    subject = "build: bump the python group across 1 directory with 9 updates"
+    run_git(tmp_path, "init", "-q")
+    run_git(tmp_path, "config", "user.email", "check@example.invalid")
+    run_git(tmp_path, "config", "user.name", "check")
+    run_git(tmp_path, "commit", "-q", "--allow-empty", "-m", "chore: start")
+    run_git(tmp_path, "config", "user.name", "dependabot[bot]")
+    run_git(tmp_path, "commit", "-q", "--allow-empty", "-m", subject)
+
+    # Act
+    result = subprocess.run(
+        [BASH, str(SCRIPT), "--range", "HEAD~1..HEAD"],
+        capture_output=True,
+        text=True,
+        check=False,
+        cwd=tmp_path,
+    )
+
+    # Assert
+    assert result.returncode == 0, result.stderr
+
+
 def test_an_unknown_argument_is_refused(tmp_path: Path) -> None:
     # Arrange
     capture_output = True
