@@ -18,11 +18,11 @@ jobs:
     name: ask the tap to bump the formula
     runs-on: ubuntu-26.04
     steps:
-      - uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
 
-      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
         id: app-token
         with:
           client-id: ${{ secrets.TAP_APP_ID }}
